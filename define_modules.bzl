@@ -109,7 +109,7 @@ def define_rmnet_core_module(target, variant):
         "//vendor/qcom/opensource/datarmnet-ext/mem:{}_rmnet_mem".format(kernel_build_variant),
         "//vendor/qcom/opensource/datarmnet-ext/mem:rmnet_mem_uapi_headers",
     ]
-    if target != "shikra":
+    if target not in ["shikra", "shikra_tiny"]:
         rmnet_core_deps += [
             ":{}_rmnet_ctl".format(kernel_build_variant),
             "//vendor/qcom/opensource/dataipa:{}_ipam".format(kernel_build_variant),
@@ -136,7 +136,7 @@ def define_rmnet_core_module(target, variant):
     ]
 
     rmnet_local_defines = ["RMNET_TRACE_INCLUDE_PATH={}/core".format(include_base)]
-    if target == "shikra":
+    if target in ["shikra", "shikra_tiny"]:
         rmnet_local_defines += ["TRANSPORT_RMNET_BAM"]
 
     ddk_module(
@@ -151,7 +151,7 @@ def define_rmnet_core_module(target, variant):
     dist_files_srcs = [
         "{}_rmnet_core".format(kernel_build_variant),
     ]
-    if target != "shikra":
+    if target not in ["shikra", "shikra_tiny"]:
         dist_files_srcs += [
             "{}_rmnet_ctl".format(kernel_build_variant),
         ]

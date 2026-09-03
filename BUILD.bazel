@@ -49,6 +49,9 @@ define_rmnet_core_module("waipio", "consolidate")
 define_rmnet_ctl_module("waipio", "perf")
 define_rmnet_core_module("waipio", "perf")
 
+define_rmnet_core_module("shikra_tiny", "consolidate")
+define_rmnet_core_module("shikra_tiny", "perf")
+
 package(
     default_visibility = [
         "//visibility:public",

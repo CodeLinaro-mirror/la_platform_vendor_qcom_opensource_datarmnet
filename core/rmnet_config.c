@@ -1,5 +1,5 @@
 /* Copyright (c) 2013-2021, The Linux Foundation. All rights reserved.
- * Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 and
@@ -424,6 +424,7 @@ static int rmnet_changelink(struct net_device *dev, struct nlattr *tb[],
 
 		ep->mux_id = mux_id;
 		priv->mux_id = mux_id;
+		qmi_rmnet_qos_set_mux_id(rmnet_get_qos_pt(dev), mux_id);
 	}
 
 	if (data[IFLA_RMNET_FLAGS]) {
